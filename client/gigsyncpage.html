@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ZenoGuard - Gig Sync Authorization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "tertiary": "#000000",
+                        "primary": "#000000",
+                        "on-tertiary-container": "#7073ff",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface": "#191c1e",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#001f26",
+                        "outline": "#76777d",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "tertiary-fixed": "#e1e0ff",
+                        "inverse-surface": "#2d3133",
+                        "inverse-primary": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "on-primary-fixed": "#131b2e",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#07006c",
+                        "primary-container": "#131b2e",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary": "#00687a",
+                        "secondary-container": "#57dffe",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-bright": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed": "#acedff",
+                        "on-secondary-container": "#006172",
+                        "on-primary-container": "#7c839b",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary-fixed": "#07006c",
+                        "surface-tint": "#565e74",
+                        "on-secondary-fixed-variant": "#004e5c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "container-margin-desktop": "48px",
+                        "container-margin-mobile": "16px",
+                        "stack-lg": "48px",
+                        "base": "8px",
+                        "stack-md": "24px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+        }
+        .hover-pulse:hover {
+            box-shadow: 0 0 0 4px rgba(87, 223, 254, 0.2);
+            border-color: #57dffe;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<!-- Navbar: Suppressed based on transactional/linear intent (Authorization Screen) -->
+<main class="flex-grow flex flex-col items-center justify-center p-container-margin-mobile md:p-container-margin-desktop relative overflow-hidden">
+<!-- Subtle Background Glows -->
+<div class="absolute top-0 left-1/4 w-96 h-96 bg-secondary-container opacity-20 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute bottom-0 right-1/4 w-96 h-96 bg-primary-container opacity-10 rounded-full blur-[120px] pointer-events-none"></div>
+<!-- Logo -->
+<div class="mb-stack-lg z-10 flex flex-col items-center">
+<img alt="ZenoGuard Logo" class="w-24 h-24 object-contain mb-stack-sm rounded-lg shadow-sm" src="https://lh3.googleusercontent.com/aida/AP1WRLsnSSnlZ-DohSN1uyezKvm_pFAWAkBx7DU-0GcPtoXxBCi572WhX0OY63akvIWG18qG9AFoHzqh4vS6ykwOFwbFZwUJx1iA3J_sUmNM1-25EI4IyvyfpSfMhr079NKeEvU3l4iVLYqaChKSy6LdZFrpT9Fnv2EkSwPaUQ2u-rmLic1YsFaPG8k6p-ofl9et1fha0-tkG0OsZg9SFz5fDagExw-8UClNNt3IRh_ULEyZMIHn36phJwCLPPQ">
+<h1 class="font-display-lg text-display-lg text-primary text-center">ZenoGuard</h1>
+</div>
+<!-- Main Card -->
+<div class="glass-card w-full max-w-3xl rounded-xl p-stack-md md:p-stack-lg z-10 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary"></div>
+<div class="text-center mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-sm">Connect your Gig Accounts</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Sync your platforms to calculate your real-time micro-insurance rates.</p>
+</div>
+<!-- Gig Platforms Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter mb-stack-lg">
+<!-- Uber -->
+<div class="flex items-center justify-between p-stack-sm border border-outline-variant rounded-lg hover-pulse transition-all duration-200 bg-surface-container-lowest">
+<div class="flex items-center gap-stack-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-surface font-headline-md" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-lg">Uber</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Rides &amp; Eats</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-surface-tint transition-colors">Connect</button>
+</div>
+<!-- DoorDash -->
+<div class="flex items-center justify-between p-stack-sm border border-outline-variant rounded-lg hover-pulse transition-all duration-200 bg-surface-container-lowest">
+<div class="flex items-center gap-stack-sm">
+<div class="w-12 h-12 rounded-full bg-[#FF3008]/10 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-[#FF3008] font-headline-md" style="font-variation-settings: 'FILL' 1;">takeout_dining</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-lg">DoorDash</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Delivery</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-surface-tint transition-colors">Connect</button>
+</div>
+<!-- Lyft -->
+<div class="flex items-center justify-between p-stack-sm border border-outline-variant rounded-lg hover-pulse transition-all duration-200 bg-surface-container-lowest">
+<div class="flex items-center gap-stack-sm">
+<div class="w-12 h-12 rounded-full bg-[#FF00BF]/10 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-[#FF00BF] font-headline-md" style="font-variation-settings: 'FILL' 1;">local_taxi</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-lg">Lyft</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Rides</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-surface-tint transition-colors">Connect</button>
+</div>
+<!-- Instacart -->
+<div class="flex items-center justify-between p-stack-sm border border-outline-variant rounded-lg hover-pulse transition-all duration-200 bg-surface-container-lowest">
+<div class="flex items-center gap-stack-sm">
+<div class="w-12 h-12 rounded-full bg-[#0AAD0A]/10 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-[#0AAD0A] font-headline-md" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-lg">Instacart</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Groceries</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-surface-tint transition-colors">Connect</button>
+</div>
+</div><div class="mb-stack-lg">
+    <div class="flex items-center gap-base mb-stack-sm">
+        <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+        <h4 class="font-headline-md text-headline-md text-on-surface text-xl">Upload Income Report</h4>
+    </div>
+    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm">Manually upload your 7-day income reports to verify earnings.</p>
+    <div class="border-2 border-dashed border-outline-variant rounded-xl p-stack-lg flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container transition-colors cursor-pointer group">
+        <div class="flex gap-stack-sm mb-stack-sm">
+            <span class="material-symbols-outlined text-on-surface-variant text-headline-lg">image</span>
+            <span class="material-symbols-outlined text-on-surface-variant text-headline-lg">picture_as_pdf</span>
+            <span class="material-symbols-outlined text-on-surface-variant text-headline-lg">table_chart</span>
+        </div>
+        <p class="font-label-md text-label-md text-on-surface mb-1">Click to upload or drag and drop</p>
+        <p class="font-label-sm text-label-sm text-on-surface-variant">JPG, PDF, or Spreadsheet (XLSX, CSV)</p>
+        <input type="file" class="hidden" accept=".jpg,.jpeg,.pdf,.xlsx,.xls,.csv">
+    </div>
+</div>
+<!-- Permissions Section -->
+<div class="bg-surface-container-low rounded-xl p-stack-md border border-outline-variant/50">
+<div class="flex items-center gap-base mb-stack-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">shield_locked</span>
+<h4 class="font-headline-md text-headline-md text-on-surface text-xl">Data Permissions</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">ZenoGuard uses secure, read-only access to analyze your activity. We never sell your data.</p>
+<ul class="space-y-stack-sm">
+<li class="flex items-start gap-base">
+<span class="material-symbols-outlined text-on-primary-container mt-1 text-sm">check_circle</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Trip History &amp; Duration</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Used to calculate active driving time for coverage.</p>
+</div>
+</li>
+<li class="flex items-start gap-base">
+<span class="material-symbols-outlined text-on-primary-container mt-1 text-sm">check_circle</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Earnings Data</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Used to determine optimal premium rates based on income.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="mt-stack-lg flex justify-center">
+<button id="finish-onboarding-btn" class="bg-primary text-on-primary font-label-md text-label-md px-8 py-3 rounded-full hover:bg-surface-tint transition-all flex items-center gap-2 shadow-md">
+                    Complete & Continue to Dashboard
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+
+<script>
+  function markOnboardedAndRedirect() {
+    const rawUser = localStorage.getItem("zenoguard_user");
+    let userObj = null;
+    try { userObj = rawUser ? JSON.parse(rawUser) : null; } catch(e){}
+    if (!userObj) {
+      userObj = { email: "user@example.com", name: "Guardian", hasOnboarded: true };
+    } else {
+      userObj.hasOnboarded = true;
+    }
+    localStorage.setItem("zenoguard_user", JSON.stringify(userObj));
+    window.location.href = "dashboard.html";
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const finishBtn = document.getElementById("finish-onboarding-btn");
+    if (finishBtn) {
+      finishBtn.addEventListener("click", markOnboardedAndRedirect);
+    }
+
+    // Also attach to all Connect buttons for smooth UX
+    document.querySelectorAll("button").forEach(btn => {
+      if (btn.textContent.trim() === "Connect") {
+        btn.addEventListener("click", (e) => {
+          btn.textContent = "Connected ✓";
+          btn.classList.remove("bg-primary");
+          btn.classList.add("bg-emerald-600");
+          setTimeout(markOnboardedAndRedirect, 600);
+        });
+      }
+    });
+  });
+</script>
+</body></html>
