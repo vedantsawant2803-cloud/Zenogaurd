@@ -1,253 +1,662 @@
-<!DOCTYPE html><html class="light" lang="en"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>ZenoGuard - Member Dashboard</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        "colors": {
-                "error-container": "#ffdad6",
-                "surface": "#f7f9fb",
-                "inverse-surface": "#2d3133",
-                "on-primary-container": "#7c839b",
-                "on-primary-fixed-variant": "#3f465c",
-                "on-error": "#ffffff",
-                "on-tertiary-container": "#7073ff",
-                "primary-fixed-dim": "#bec6e0",
-                "error": "#ba1a1a",
-                "surface-container-high": "#e6e8ea",
-                "inverse-on-surface": "#eff1f3",
-                "surface-dim": "#d8dadc",
-                "surface-tint": "#565e74",
-                "surface-variant": "#e0e3e5",
-                "outline": "#76777d",
-                "on-surface": "#191c1e",
-                "surface-container-low": "#f2f4f6",
-                "on-error-container": "#93000a",
-                "on-surface-variant": "#45464d",
-                "on-secondary": "#ffffff",
-                "secondary-fixed": "#acedff",
-                "on-primary": "#ffffff",
-                "surface-container-highest": "#e0e3e5",
-                "primary-fixed": "#dae2fd",
-                "surface-container-lowest": "#ffffff",
-                "tertiary-fixed-dim": "#c0c1ff",
-                "tertiary": "#000000",
-                "primary": "#000000",
-                "surface-bright": "#f7f9fb",
-                "secondary-fixed-dim": "#4cd7f6",
-                "on-secondary-container": "#006172",
-                "on-tertiary-fixed": "#07006c",
-                "on-secondary-fixed": "#001f26",
-                "tertiary-fixed": "#e1e0ff",
-                "tertiary-container": "#07006c",
-                "on-tertiary-fixed-variant": "#2f2ebe",
-                "primary-container": "#131b2e",
-                "secondary-container": "#57dffe",
-                "on-secondary-fixed-variant": "#004e5c",
-                "inverse-primary": "#bec6e0",
-                "background": "#f7f9fb",
-                "on-tertiary": "#ffffff",
-                "on-background": "#191c1e",
-                "surface-container": "#eceef0",
-                "outline-variant": "#c6c6cd",
-                "on-primary-fixed": "#131b2e",
-                "secondary": "#00687a"
-        },
-        "borderRadius": {
-                "DEFAULT": "0.25rem",
-                "lg": "0.5rem",
-                "xl": "0.75rem",
-                "full": "9999px"
-        },
-        "spacing": {
-                "base": "8px",
-                "stack-md": "24px",
-                "stack-sm": "12px",
-                "container-margin-desktop": "48px",
-                "stack-lg": "48px",
-                "gutter": "24px",
-                "container-margin-mobile": "16px"
-        },
-        "fontFamily": {
-                "label-md": ["Manrope"],
-                "label-sm": ["Manrope"],
-                "headline-md": ["Manrope"],
-                "body-md": ["Manrope"],
-                "headline-lg": ["Manrope"],
-                "body-lg": ["Manrope"],
-                "display-lg": ["Manrope"],
-                "headline-lg-mobile": ["Manrope"]
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenoGuard - Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL,wght@0..1,100..700&display=swap"
+    rel="stylesheet"
+  >
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#000666",
+            primaryContainer: "#1a237e",
+            secondary: "#006e2a",
+            secondaryContainer: "#5cfd80",
+            background: "#f3faff",
+            surface: "#f3faff",
+            surfaceLow: "#e6f6ff",
+            surfaceContainer: "#dbf1fe",
+            surfaceVariant: "#cfe6f2",
+            surfaceLowest: "#ffffff",
+            textDark: "#071e27",
+            textMuted: "#454652",
+            outlineVariant: "#c6c5d4"
+          },
+          fontFamily: {
+            inter: ["Inter", "sans-serif"]
+          }
         }
       }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
     }
-  }
-</script>
-<style>
-        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
-        .ambient-shadow-sm { box-shadow: 0px 4px 12px rgba(19, 27, 46, 0.05); }
-        .ambient-shadow-md { box-shadow: 0px 8px 24px rgba(19, 27, 46, 0.08); }
-        .ambient-shadow-lg { box-shadow: 0px 16px 48px rgba(19, 27, 46, 0.12); }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-        }
-        .bg-gradient-dynamic {
-            background: linear-gradient(135deg, rgba(247, 249, 251, 1) 0%, rgba(218, 226, 253, 0.3) 100%);
-        }
-</style>
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: #f3faff;
+      color: #071e27;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings:
+        "FILL" 0,
+        "wght" 400,
+        "GRAD" 0,
+        "opsz" 24;
+    }
+
+    .soft-shadow {
+      box-shadow: 0 4px 20px rgba(26, 35, 126, 0.06);
+    }
+
+    .modal-shadow {
+      box-shadow: 0 12px 48px rgba(26, 35, 126, 0.16);
+    }
+
+    .blur-overlay {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .dashboard-logo {
+      position: relative;
+      display: block;
+      width: 230px;
+      height: 70px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .dashboard-logo img {
+      position: absolute;
+      display: block;
+      width: 300px;
+      height: 300px;
+      max-width: none;
+      left: -35px;
+      top: -115px;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    .dashboard-logo:hover img {
+      transform: scale(1.04);
+    }
+
+    @media (max-width: 640px) {
+      .dashboard-logo {
+        width: 175px;
+        height: 58px;
+      }
+
+      .dashboard-logo img {
+        width: 235px;
+        height: 235px;
+        left: -27px;
+        top: -90px;
+      }
+    }
+  </style>
 </head>
-<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
-<!-- TopAppBar -->
-<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-sm border-b border-outline-variant/30">
-<div class="max-w-[1280px] mx-auto flex justify-between items-center px-container-margin-mobile md:px-container-margin-desktop py-4">
-<div class="flex items-center gap-2">
-  <img alt="ZenoGuard" class="w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8uyjtVPR7brO8B78bWwonsMK23InIk60y-QbHtAGKaa1PHMsTDtydPkEm_QHoYue0nlSn3iDcX6ldUZ_l3lUCmv1enaTfIZlk22pilu48_CriGcOmGS0EAngWexV1cBYcGd6EgBEvVeTdGCdpty97SZ-tibqyP0dZ0sOEEZig0oP2MMOn4Sz3z6lFADr9q9QoVuvm48V8jm0s9AoDwjjmT5qLBCnMxGfSP43HdsKKffY_jGWD1uUGIw" style="height: 48px;">
-</div>
-<nav class="hidden md:flex items-center gap-8">
-  <a class="text-primary-container font-bold font-body-md hover:text-secondary transition-colors" href="#">Dashboard</a>
-  <a class="text-on-surface-variant hover:text-primary-container transition-colors font-body-md" href="gigsyncpage.html">Sync Accounts</a>
-  <a class="text-on-surface-variant hover:text-primary-container transition-colors font-body-md" href="#active-coverage">Coverage</a>
-  <a class="text-on-surface-variant hover:text-primary-container transition-colors font-body-md" href="#claims">Claims</a>
-</nav>
-<div class="flex items-center gap-4">
-  <div class="text-right hidden sm:block">
-    <p class="font-label-md text-label-md text-on-surface" id="nav-user-name">Gig Guardian</p>
-    <p class="font-label-sm text-label-sm text-secondary flex items-center justify-end gap-1">
-      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Active Shield
-    </p>
-  </div>
-  <button id="logout-btn" class="bg-surface-variant text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md px-4 py-2 rounded-lg transition-colors border border-outline-variant inline-flex items-center justify-center gap-1">
-    <span class="material-symbols-outlined text-[18px]">logout</span> Log Out
-  </button>
-</div>
-</div>
-</header>
 
-<main class="flex-grow pt-[80px] pt-stack-lg">
-<!-- Member Welcome Hero Section -->
-<section class="relative overflow-hidden bg-gradient-dynamic pt-stack-lg pb-stack-lg px-container-margin-mobile md:px-container-margin-desktop">
-<div class="max-w-[1280px] mx-auto z-10 relative">
-  <div class="bg-surface rounded-2xl p-6 md:p-8 border border-outline-variant/30 ambient-shadow-md mb-8">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full text-label-sm font-label-sm mb-3">
-          <span class="material-symbols-outlined text-emerald-600 text-sm">verified</span> Gig Platforms Synced & Protected
-        </div>
-        <h1 class="font-headline-lg text-headline-lg text-primary-container">
-          Welcome back, <span id="welcome-user-name" class="text-secondary">Guardian</span>!
-        </h1>
-        <p class="font-body-md text-on-surface-variant mt-1">Your micro-insurance coverage is dynamically active while you're on shift.</p>
-      </div>
-      <div class="flex items-center gap-3">
-        <a href="gigsyncpage.html" class="bg-secondary text-on-secondary font-label-md text-label-md px-5 py-2.5 rounded-lg hover:bg-secondary-container hover:text-on-secondary-container transition-all inline-flex items-center gap-2">
-          <span class="material-symbols-outlined text-[18px]">sync</span> Manage Gig Sync
+<body class="min-h-screen overflow-x-hidden bg-background">
+
+  <!-- Header -->
+  <header class="fixed left-0 top-0 z-40 flex h-20 w-full items-center justify-between border-b border-outlineVariant bg-white px-4 shadow-sm md:px-8">
+
+    <div class="flex items-center gap-6">
+      <a
+        href="dashboard.html"
+        class="dashboard-logo"
+        aria-label="ZenoGuard dashboard"
+      >
+        <img
+          src="./unnamed-png.jpg"
+          alt="ZenoGuard logo"
+          onerror="this.style.display='none';"
+        >
+      </a>
+
+      <nav class="hidden items-center gap-6 md:flex">
+        <a
+          href="dashboard.html"
+          class="border-b-2 border-secondary py-7 font-semibold text-primary"
+        >
+          Dashboard
         </a>
+
+        <a
+          href="#insurance"
+          class="text-sm text-textMuted transition hover:text-primary"
+        >
+          Protection
+        </a>
+
+        <a
+          href="#income"
+          class="text-sm text-textMuted transition hover:text-primary"
+        >
+          Income
+        </a>
+
+        <a
+          href="#support"
+          class="text-sm text-textMuted transition hover:text-primary"
+        >
+          Support
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        onclick="window.location.href='gigsyncpage.html'"
+        class="hidden rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-secondary md:block"
+      >
+        Sync Platform
+      </button>
+
+      <button
+        id="logout-button"
+        type="button"
+        class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-textMuted transition hover:bg-surfaceLow hover:text-primary"
+      >
+        <span class="material-symbols-outlined text-[20px]">
+          logout
+        </span>
+
+        <span class="hidden sm:inline">
+          Logout
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="fixed left-0 top-20 z-30 hidden h-[calc(100vh-80px)] w-64 flex-col border-r border-outlineVariant bg-white p-5 lg:flex">
+
+    <nav class="flex flex-1 flex-col gap-2">
+      <a
+        href="dashboard.html"
+        class="flex items-center gap-3 rounded-lg bg-secondaryContainer px-4 py-3 font-semibold text-green-900"
+      >
+        <span class="material-symbols-outlined">dashboard</span>
+        Home
+      </a>
+
+      <a
+        href="#insurance"
+        class="flex items-center gap-3 rounded-lg px-4 py-3 text-textMuted transition hover:bg-surfaceVariant"
+      >
+        <span class="material-symbols-outlined">security</span>
+        Insurance
+      </a>
+
+      <a
+        href="#income"
+        class="flex items-center gap-3 rounded-lg px-4 py-3 text-textMuted transition hover:bg-surfaceVariant"
+      >
+        <span class="material-symbols-outlined">payments</span>
+        Income
+      </a>
+
+      <a
+        href="#support"
+        class="flex items-center gap-3 rounded-lg px-4 py-3 text-textMuted transition hover:bg-surfaceVariant"
+      >
+        <span class="material-symbols-outlined">help_center</span>
+        Support
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      onclick="window.location.href='gigsyncpage.html'"
+      class="mb-4 w-full rounded-lg bg-primaryContainer px-4 py-3 text-sm font-semibold text-white transition hover:bg-secondary"
+    >
+      Sync Platform
+    </button>
+
+    <button
+      id="sidebar-logout-button"
+      type="button"
+      class="flex items-center gap-3 rounded-lg px-4 py-3 text-left text-textMuted transition hover:bg-surfaceVariant"
+    >
+      <span class="material-symbols-outlined">logout</span>
+      Logout
+    </button>
+  </aside>
+
+  <!-- Main dashboard -->
+  <main
+    id="dashboard-main"
+    class="min-h-screen px-4 pb-16 pt-28 md:px-8 lg:ml-64"
+  >
+    <div class="mx-auto max-w-6xl">
+
+      <section class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-secondary">
+            Your protection dashboard
+          </p>
+
+          <h1 class="text-3xl font-bold text-primary md:text-4xl">
+            Welcome back, <span id="user-name">Guardian</span>.
+          </h1>
+
+          <p class="mt-2 text-textMuted">
+            Here is your current income and insurance recommendation.
+          </p>
+        </div>
+
+        <div class="flex gap-3">
+          <button
+            id="refresh-dashboard-button"
+            type="button"
+            class="rounded-lg bg-surfaceContainer px-4 py-3 text-sm font-semibold text-textDark transition hover:bg-surfaceVariant"
+          >
+            Refresh Data
+          </button>
+
+          <button
+            type="button"
+            onclick="window.location.href='gigsyncpage.html'"
+            class="rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-secondary"
+          >
+            Sync Platform
+          </button>
+        </div>
+      </section>
+
+      <div
+        id="dashboard-loading"
+        class="mb-6 rounded-lg border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800"
+      >
+        Loading your dashboard...
       </div>
+
+      <div
+        id="dashboard-error"
+        class="mb-6 hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        role="alert"
+      ></div>
+
+      <!-- Summary cards -->
+      <section id="income" class="mb-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+
+        <div class="rounded-xl border border-outlineVariant bg-white p-6 soft-shadow">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="text-sm font-semibold uppercase tracking-wide text-textMuted">
+              Average Income
+            </span>
+
+            <span class="material-symbols-outlined text-secondary">
+              payments
+            </span>
+          </div>
+
+          <p id="average-income" class="text-3xl font-bold text-primary">
+            Loading...
+          </p>
+
+          <p class="mt-2 text-sm text-textMuted">
+            Period:
+            <span id="income-period">Loading...</span>
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-outlineVariant bg-white p-6 soft-shadow">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="text-sm font-semibold uppercase tracking-wide text-textMuted">
+              Recommended Plan
+            </span>
+
+            <span class="material-symbols-outlined text-secondary">
+              auto_awesome
+            </span>
+          </div>
+
+          <p id="recommended-plan" class="text-2xl font-bold text-primary">
+            Loading...
+          </p>
+
+          <p class="mt-2 text-sm text-textMuted">
+            Selected from your verified income.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-outlineVariant bg-white p-6 soft-shadow">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="text-sm font-semibold uppercase tracking-wide text-textMuted">
+              OCR Confidence
+            </span>
+
+            <span class="material-symbols-outlined text-secondary">
+              verified
+            </span>
+          </div>
+
+          <p id="ocr-confidence" class="text-3xl font-bold text-primary">
+            Loading...
+          </p>
+
+          <p class="mt-2 text-sm text-textMuted">
+            Based on successfully read proofs.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- Content -->
+      <section class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+
+        <div class="rounded-xl border border-outlineVariant bg-white p-6 soft-shadow xl:col-span-2">
+          <div class="mb-6 flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-bold text-primary">
+                7-Day Income Overview
+              </h2>
+
+              <p class="mt-1 text-sm text-textMuted">
+                Your verified income analysis.
+              </p>
+            </div>
+
+            <span class="material-symbols-outlined text-primary">
+              bar_chart
+            </span>
+          </div>
+
+          <div class="flex h-64 items-end justify-between gap-3 rounded-lg bg-surfaceLow p-5">
+            <div class="h-[35%] w-full rounded-t-lg bg-primary opacity-80"></div>
+            <div class="h-[50%] w-full rounded-t-lg bg-primary opacity-80"></div>
+            <div class="h-[42%] w-full rounded-t-lg bg-primary opacity-80"></div>
+            <div class="h-[70%] w-full rounded-t-lg bg-primary opacity-80"></div>
+            <div class="h-[58%] w-full rounded-t-lg bg-primary opacity-80"></div>
+            <div class="h-[82%] w-full rounded-t-lg bg-primary opacity-80"></div>
+            <div class="h-[68%] w-full rounded-t-lg bg-secondary"></div>
+          </div>
+
+          <div class="mt-3 flex justify-between text-xs text-textMuted">
+            <span>Day 1</span>
+            <span>Day 2</span>
+            <span>Day 3</span>
+            <span>Day 4</span>
+            <span>Day 5</span>
+            <span>Day 6</span>
+            <span>Day 7</span>
+          </div>
+        </div>
+
+        <div
+          id="insurance"
+          class="flex flex-col justify-between rounded-xl border border-outlineVariant bg-white p-6 soft-shadow"
+        >
+          <div>
+            <div class="mb-5 flex items-center justify-between">
+              <h2 class="text-xl font-bold text-primary">
+                Active Shield
+              </h2>
+
+              <span class="material-symbols-outlined text-secondary">
+                shield
+              </span>
+            </div>
+
+            <p id="shield-plan" class="text-2xl font-bold text-primary">
+              Loading...
+            </p>
+
+            <p class="mt-2 text-sm text-textMuted">
+              Your recommended coverage plan.
+            </p>
+          </div>
+
+          <div class="mt-8 rounded-lg bg-surfaceContainer p-4">
+            <div class="mb-2 flex justify-between text-sm">
+              <span class="text-textMuted">
+                Coverage status
+              </span>
+
+              <span class="font-semibold text-secondary">
+                Active
+              </span>
+            </div>
+
+            <div class="h-3 overflow-hidden rounded-full bg-surfaceVariant">
+              <div class="h-full w-3/4 rounded-full bg-secondary"></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Recommendation reason -->
+      <section class="mt-6 rounded-xl border border-green-200 bg-green-50 p-6">
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined text-3xl text-secondary">
+            lightbulb
+          </span>
+
+          <div>
+            <h2 class="text-xl font-bold text-primary">
+              Why this plan?
+            </h2>
+
+            <p
+              id="recommendation-reason"
+              class="mt-2 leading-7 text-textMuted"
+            >
+              Your recommendation will appear here after your income data is loaded.
+            </p>
+
+            <button
+              id="view-recommendation-button"
+              type="button"
+              class="mt-4 hidden rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-secondary"
+            >
+              View Recommendation
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="support" class="mt-6 rounded-xl border border-outlineVariant bg-white p-6">
+        <h2 class="text-xl font-bold text-primary">
+          Need help?
+        </h2>
+
+        <p class="mt-2 text-textMuted">
+          Contact support if your income proof was not read correctly or your recommendation looks incorrect.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Recommendation modal -->
+  <div
+    id="smart-recommendation-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4 blur-overlay"
+  >
+    <div class="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-xl bg-white modal-shadow">
+
+      <div class="flex items-start justify-between border-b border-outlineVariant bg-surface p-6">
+        <div>
+          <div class="mb-2 flex items-center gap-2 text-primary">
+            <span class="material-symbols-outlined">
+              auto_awesome
+            </span>
+
+            <span class="text-xs font-bold uppercase tracking-wider text-secondary">
+              AI analysis complete
+            </span>
+          </div>
+
+          <h2 class="text-3xl font-bold text-primary">
+            Smart Recommendation
+          </h2>
+
+          <p class="mt-3 max-w-3xl leading-7 text-textMuted">
+            Based on your verified income reports showing an average of
+            <strong id="modal-average-income">your calculated income</strong>,
+            we recommend
+            <strong id="modal-recommended-plan">your recommended plan</strong>.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          data-close-recommendation
+          class="rounded-lg p-2 text-textMuted transition hover:bg-red-50 hover:text-red-600"
+        >
+          <span class="material-symbols-outlined">
+            close
+          </span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 bg-surfaceLow p-6 md:grid-cols-2 lg:grid-cols-4">
+
+        <div class="rounded-xl border border-outlineVariant bg-white p-5">
+          <h3 class="text-lg font-bold text-primary">
+            Essential Shield
+          </h3>
+
+          <p class="mt-2 text-sm text-textMuted">
+            ₹10k–₹25k income
+          </p>
+
+          <p class="mt-5 text-2xl font-bold text-primary">
+            ₹8–₹20
+            <span class="text-sm font-normal text-textMuted">/day</span>
+          </p>
+
+          <ul class="mt-5 space-y-3 text-sm text-textMuted">
+            <li>✓ ₹1 Lakh Accident Cover</li>
+            <li>✓ ₹25,000 Medical Cover</li>
+            <li>✓ Standard Claims</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border-2 border-primary bg-white p-5 shadow-lg">
+          <div class="mb-3 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">
+            <span class="material-symbols-outlined text-sm">
+              star
+            </span>
+
+            Recommended
+          </div>
+
+          <h3 class="text-lg font-bold text-primary">
+            Smart Shield
+          </h3>
+
+          <p class="mt-2 text-sm text-textMuted">
+            ₹25k–₹45k income
+          </p>
+
+          <p class="mt-5 text-2xl font-bold text-primary">
+            ₹15–₹35
+            <span class="text-sm font-normal text-textMuted">/day</span>
+          </p>
+
+          <ul class="mt-5 space-y-3 text-sm text-textMuted">
+            <li>✓ ₹3 Lakh Accident Cover</li>
+            <li>✓ ₹50,000 Medical Cover</li>
+            <li>✓ Vehicle Damage</li>
+            <li>✓ Faster AI Claims</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-outlineVariant bg-white p-5">
+          <h3 class="text-lg font-bold text-primary">
+            Pro Shield
+          </h3>
+
+          <p class="mt-2 text-sm text-textMuted">
+            ₹45k–₹75k income
+          </p>
+
+          <p class="mt-5 text-2xl font-bold text-primary">
+            ₹30–₹60
+            <span class="text-sm font-normal text-textMuted">/day</span>
+          </p>
+
+          <ul class="mt-5 space-y-3 text-sm text-textMuted">
+            <li>✓ ₹5 Lakh Accident Cover</li>
+            <li>✓ ₹1 Lakh Medical Cover</li>
+            <li>✓ Income Loss Cover</li>
+            <li>✓ Priority Claims</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-outlineVariant bg-white p-5">
+          <h3 class="text-lg font-bold text-primary">
+            Elite Shield
+          </h3>
+
+          <p class="mt-2 text-sm text-textMuted">
+            Above ₹75k income
+          </p>
+
+          <p class="mt-5 text-2xl font-bold text-primary">
+            ₹50–₹100
+            <span class="text-sm font-normal text-textMuted">/day</span>
+          </p>
+
+          <ul class="mt-5 space-y-3 text-sm text-textMuted">
+            <li>✓ ₹10 Lakh Accident Cover</li>
+            <li>✓ ₹2 Lakh Medical Cover</li>
+            <li>✓ Full Vehicle Cover</li>
+            <li>✓ Instant Claims</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="flex justify-center border-t border-outlineVariant bg-white p-5">
+        <button
+          type="button"
+          data-close-recommendation
+          class="text-sm font-semibold text-textMuted underline transition hover:text-primary"
+        >
+          Keep my current plan for now
+        </button>
+      </div>
+
     </div>
   </div>
 
-  <!-- Live Coverage & Earnings Metrics -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-    <div class="bg-surface rounded-xl p-6 border border-outline-variant/20 ambient-shadow-sm flex items-center gap-4">
-      <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
-        <span class="material-symbols-outlined filled text-2xl">shield</span>
-      </div>
-      <div>
-        <p class="font-label-sm text-label-sm text-on-surface-variant">Active Shield Plan</p>
-        <p class="font-headline-md text-headline-md text-primary-container">Smart Shield (₹15/day)</p>
-      </div>
-    </div>
-    <div class="bg-surface rounded-xl p-6 border border-outline-variant/20 ambient-shadow-sm flex items-center gap-4">
-      <div class="w-12 h-12 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600">
-        <span class="material-symbols-outlined filled text-2xl">verified_user</span>
-      </div>
-      <div>
-        <p class="font-label-sm text-label-sm text-on-surface-variant">Coverage Status</p>
-        <p class="font-headline-md text-headline-md text-emerald-600">₹3,00,000 Protected</p>
-      </div>
-    </div>
-    <div class="bg-surface rounded-xl p-6 border border-outline-variant/20 ambient-shadow-sm flex items-center gap-4">
-      <div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container">
-        <span class="material-symbols-outlined filled text-2xl">schedule</span>
-      </div>
-      <div>
-        <p class="font-label-sm text-label-sm text-on-surface-variant">Synced Shift Hours</p>
-        <p class="font-headline-md text-headline-md text-primary-container">34.5 hrs this week</p>
-      </div>
-    </div>
-  </div>
-</div>
-</section>
+  <script src="./dashboard.js"></script>
+</body>
 
-<!-- Active Coverage Details -->
-<section class="py-stack-lg px-container-margin-mobile md:px-container-margin-desktop bg-background" id="active-coverage">
-<div class="max-w-[1280px] mx-auto">
-  <h2 class="font-headline-lg text-headline-lg text-primary-container mb-stack-lg text-center">Your Active Coverage Benefits</h2>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
-    <div class="bg-surface rounded-2xl p-stack-md ambient-shadow-sm flex flex-col border border-outline-variant/20">
-      <div class="w-12 h-12 bg-secondary text-on-secondary rounded-xl flex items-center justify-center mb-stack-sm">
-        <span class="material-symbols-outlined text-[24px]">medical_services</span>
-      </div>
-      <h3 class="font-headline-md text-headline-md text-primary-container mb-2">₹50,000 Medical Cover</h3>
-      <p class="font-body-md text-on-surface-variant">Instant hospitalization coverage for on-the-job accidents or injuries.</p>
-    </div>
-    <div class="bg-surface rounded-2xl p-stack-md ambient-shadow-sm flex flex-col border border-outline-variant/20">
-      <div class="w-12 h-12 bg-primary-container text-on-primary rounded-xl flex items-center justify-center mb-stack-sm">
-        <span class="material-symbols-outlined text-[24px]">minor_crash</span>
-      </div>
-      <h3 class="font-headline-md text-headline-md text-primary-container mb-2">Vehicle Damage Support</h3>
-      <p class="font-body-md text-on-surface-variant">Reimbursement support for vehicle breakdowns and collision repairs during active trips.</p>
-    </div>
-    <div class="bg-surface rounded-2xl p-stack-md ambient-shadow-sm flex flex-col border border-outline-variant/20">
-      <div class="w-12 h-12 bg-emerald-600 text-white rounded-xl flex items-center justify-center mb-stack-sm">
-        <span class="material-symbols-outlined text-[24px]">payments</span>
-      </div>
-      <h3 class="font-headline-md text-headline-md text-primary-container mb-2">Same-Day Claims Payout</h3>
-      <p class="font-body-md text-on-surface-variant">AI automated verification gets emergency funds transferred directly to your account.</p>
-    </div>
-  </div>
-</div>
-</section>
-</main>
-
-<footer class="bg-surface py-stack-md border-t border-outline-variant/30">
-<div class="max-w-[1280px] mx-auto px-container-margin-mobile md:px-container-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8">
-  <div class="flex flex-col gap-2 items-center md:items-start">
-    <img alt="ZenoGuard" class="w-auto object-contain mb-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8uyjtVPR7brO8B78bWwonsMK23InIk60y-QbHtAGKaa1PHMsTDtydPkEm_QHoYue0nlSn3iDcX6ldUZ_l3lUCmv1enaTfIZlk22pilu48_CriGcOmGS0EAngWexV1cBYcGd6EgBEvVeTdGCdpty97SZ-tibqyP0dZ0sOEEZig0oP2MMOn4Sz3z6lFADr9q9QoVuvm48V8jm0s9AoDwjjmT5qLBCnMxGfSP43HdsKKffY_jGWD1uUGIw" style="height: 48px;">
-    <p class="text-[14px] text-on-surface-variant">© 2024 ZenoGuard Insurance. All rights reserved.</p>
-  </div>
-  <div class="flex gap-6">
-    <a class="text-[14px] text-on-surface-variant hover:text-primary-container transition-colors" href="#">Privacy</a>
-    <a class="text-[14px] text-on-surface-variant hover:text-primary-container transition-colors" href="#">Terms</a>
-  </div>
-</div>
-</footer>
-
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const rawUser = localStorage.getItem("zenoguard_user");
-    let user = null;
-    try {
-      user = rawUser ? JSON.parse(rawUser) : null;
-    } catch(e) {}
-
-    const nameDisplay = user && user.name ? user.name : (user && user.email ? user.email.split('@')[0] : "Guardian");
-    document.getElementById("nav-user-name").textContent = nameDisplay;
-    document.getElementById("welcome-user-name").textContent = nameDisplay;
-
-    document.getElementById("logout-btn").addEventListener("click", () => {
-      localStorage.removeItem("zenoguard_user");
-      window.location.href = "login.html";
-    });
-  });
-</script>
-</body></html>
+</html>

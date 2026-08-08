@@ -1,118 +1,185 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const User = require("../models/User");
+const User = require("./User");
 
 const generateToken = (userId) => {
-  return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
-    expiresIn: "7d",
-  });
+  return jwt.sign(
+    { id: userId },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: "7d"
+    }
+  );
 };
 
-// @route  POST /api/auth/signup
 exports.signup = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
-      return res.status(400).json({ message: "All fields are required" });
+      return res.status(400).json({
+        message: "All fields are required"
+      });
     }
 
-    const existingUser = await User.findOne({ email });
+    if (password.length < 6) {
+      return res.status(400).json({
+        message: "Password must be at least 6 characters"
+      });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    const existingUser = await User.findOne({
+      email: normalizedEmail
+    });
+
     if (existingUser) {
-      return res.status(409).json({ message: "An account with this email already exists" });
+      return res.status(409).json({
+        message: "An account with this email already exists"
+      });
     }
 
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, salt);
+    const hashedPassword = await bcrypt.hash(password, 12);
 
     const user = await User.create({
-      name,
-      email,
-      password: hashedPassword,
+      name: name.trim(),
+      email: normalizedEmail,
+      password: hashedPassword
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "Account created successfully",
-      user: { id: user._id, name: user.name, email: user.email },
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        hasOnboarded: user.hasOnboarded
+      }
     });
-  } catch (err) {
-    res.status(500).json({ message: "Server error during signup", error: err.message });
+  } catch (error) {
+    if (error.code === "23505") {
+      return res.status(409).json({
+        message: "An account with this email already exists"
+      });
+    }
+
+    console.error("Signup error:", error.message);
+
+    return res.status(500).json({
+      message: "Server error during signup"
+    });
   }
 };
 
-// @route  POST /api/auth/login
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      return res.status(400).json({ message: "Email and password are required" });
+      return res.status(400).json({
+        message: "Email and password are required"
+      });
     }
 
-    const user = await User.findOne({ email });
+    const normalizedEmail = email.trim().toLowerCase();
+
+    const user = await User.findOne({
+      email: normalizedEmail
+    });
+
     if (!user) {
-      return res.status(401).json({ message: "Invalid email or password" });
+      return res.status(401).json({
+        message: "Invalid email or password"
+      });
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
-      return res.status(401).json({ message: "Invalid email or password" });
+    const passwordMatches = await bcrypt.compare(
+      password,
+      user.password
+    );
+
+    if (!passwordMatches) {
+      return res.status(401).json({
+        message: "Invalid email or password"
+      });
     }
 
-    const token = generateToken(user._id);
+    const token = generateToken(user.id);
 
-    // Frontend uses hasOnboarded to decide: gigsyncpage.html (first login)
-    // vs dashboard.html (returning user).
-    res.status(200).json({
+    return res.status(200).json({
       message: "Login successful",
       token,
       user: {
-        id: user._id,
+        id: user.id,
         name: user.name,
         email: user.email,
-        hasOnboarded: user.hasOnboarded,
-      },
+        hasOnboarded: user.hasOnboarded
+      }
     });
-  } catch (err) {
-    res.status(500).json({ message: "Server error during login", error: err.message });
+  } catch (error) {
+    console.error("Login error:", error.message);
+
+    return res.status(500).json({
+      message: "Server error during login"
+    });
   }
 };
 
-// @route  POST /api/auth/onboard
-// @desc   Marks the logged-in user as having completed gigsyncpage.html
-// @access Private (requires JWT)
 exports.completeOnboarding = async (req, res) => {
   try {
-    const user = await User.findByIdAndUpdate(
+    const user = await User.updateOnboardingStatus(
       req.userId,
-      { hasOnboarded: true },
-      { new: true }
+      true
     );
 
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({
+        message: "User not found"
+      });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Onboarding complete",
-      user: { id: user._id, hasOnboarded: user.hasOnboarded },
+      user: {
+        id: user.id,
+        hasOnboarded: user.hasOnboarded
+      }
     });
-  } catch (err) {
-    res.status(500).json({ message: "Server error during onboarding update", error: err.message });
+  } catch (error) {
+    console.error("Onboarding error:", error.message);
+
+    return res.status(500).json({
+      message: "Server error during onboarding update"
+    });
   }
 };
 
-// @route  GET /api/auth/me
-// @desc   Returns the logged-in user's info (used to protect pages on load)
-// @access Private (requires JWT)
 exports.getMe = async (req, res) => {
   try {
-    const user = await User.findById(req.userId).select("-password");
+    const user = await User.findById(req.userId);
+
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({
+        message: "User not found"
+      });
     }
-    res.status(200).json({ user });
-  } catch (err) {
-    res.status(500).json({ message: "Server error", error: err.message });
+
+    return res.status(200).json({
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        hasOnboarded: user.hasOnboarded,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt
+      }
+    });
+  } catch (error) {
+    console.error("Get user error:", error.message);
+
+    return res.status(500).json({
+      message: "Server error"
+    });
   }
 };

@@ -1,116 +1,91 @@
-V<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
 
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ZenoGuard - Log In or Create Account</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenoGuard - Log In</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL,wght@0..1,100..700&display=swap"
+        rel="stylesheet">
+
+    <script>
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
-                    "colors": {
-                        "surface-dim": "#d8dadc",
-                        "tertiary-fixed": "#e1e0ff",
-                        "secondary": "#00687a",
-                        "inverse-primary": "#bec6e0",
-                        "primary-fixed-dim": "#bec6e0",
-                        "surface-container": "#eceef0",
-                        "on-primary-fixed-variant": "#3f465c",
-                        "surface-container-high": "#e6e8ea",
-                        "on-tertiary-fixed": "#07006c",
-                        "on-background": "#191c1e",
-                        "on-primary-fixed": "#131b2e",
-                        "surface-bright": "#f7f9fb",
-                        "on-tertiary-container": "#7073ff",
-                        "on-secondary-container": "#006172",
-                        "on-secondary-fixed": "#001f26",
-                        "surface-container-highest": "#e0e3e5",
-                        "surface-container-lowest": "#ffffff",
-                        "primary": "#000000",
-                        "secondary-fixed-dim": "#4cd7f6",
-                        "on-surface": "#191c1e",
-                        "primary-container": "#131b2e",
-                        "outline": "#76777d",
-                        "on-tertiary-fixed-variant": "#2f2ebe",
-                        "on-tertiary": "#ffffff",
-                        "secondary-fixed": "#acedff",
-                        "on-error-container": "#93000a",
-                        "on-surface-variant": "#45464d",
-                        "outline-variant": "#c6c6cd",
-                        "surface-variant": "#e0e3e5",
-                        "tertiary-container": "#07006c",
-                        "surface": "#f7f9fb",
-                        "tertiary": "#000000",
-                        "inverse-surface": "#2d3133",
-                        "error-container": "#ffdad6",
-                        "background": "#f7f9fb",
-                        "surface-container-low": "#f2f4f6",
-                        "tertiary-fixed-dim": "#c0c1ff",
-                        "on-secondary": "#ffffff",
-                        "error": "#ba1a1a",
-                        "secondary-container": "#57dffe",
-                        "on-secondary-fixed-variant": "#004e5c",
-                        "on-primary-container": "#7c839b",
-                        "on-error": "#ffffff",
-                        "inverse-on-surface": "#eff1f3",
-                        "primary-fixed": "#dae2fd",
-                        "surface-tint": "#565e74",
-                        "on-primary": "#ffffff"
+                    colors: {
+                        background: "#f7f9fb",
+                        surface: "#f7f9fb",
+                        surfaceContainerLowest: "#ffffff",
+                        surfaceContainerLow: "#f2f4f6",
+                        surfaceContainer: "#eceef0",
+                        surfaceVariant: "#e0e3e5",
+                        primary: "#000000",
+                        primaryContainer: "#131b2e",
+                        primaryFixed: "#dae2fd",
+                        secondary: "#00687a",
+                        secondaryContainer: "#57dffe",
+                        onPrimary: "#ffffff",
+                        onSurface: "#191c1e",
+                        onSurfaceVariant: "#45464d",
+                        outlineVariant: "#c6c6cd",
+                        tertiaryContainer: "#07006c"
                     },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "stack-lg": "48px",
-                        "container-margin-desktop": "48px",
-                        "gutter": "24px",
-                        "base": "8px",
-                        "stack-md": "24px",
-                        "stack-sm": "12px",
-                        "container-margin-mobile": "16px"
-                    },
-                    "fontFamily": {
-                        "headline-lg": ["Manrope"],
-                        "headline-md": ["Manrope"],
-                        "label-sm": ["Manrope"],
-                        "headline-lg-mobile": ["Manrope"],
-                        "body-md": ["Manrope"],
-                        "label-md": ["Manrope"],
-                        "body-lg": ["Manrope"],
-                        "display-lg": ["Manrope"]
-                    },
-                    "fontSize": {
-                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
-                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
-                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
-                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
-                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
-                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    fontFamily: {
+                        manrope: ["Manrope", "sans-serif"]
                     }
-                },
-            },
-        }
+                }
+            }
+        };
     </script>
-<style>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Manrope", sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings:
+                "FILL" 0,
+                "wght" 400,
+                "GRAD" 0,
+                "opsz" 24;
+        }
+
+        .filled {
+            font-variation-settings:
+                "FILL" 1,
+                "wght" 400,
+                "GRAD" 0,
+                "opsz" 24;
+        }
+
         .glass-panel {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.86);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(226, 232, 240, 0.8);
         }
-        
+
         .kinetic-btn:hover {
             background-image: linear-gradient(to right, #00687a, #07006c);
             background-size: 200% auto;
@@ -118,188 +93,198 @@ V<!DOCTYPE html>
         }
 
         @keyframes gradient-shift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
         }
-        
-        /* Hidden class for tab switching */
-        .hidden-tab {
-            display: none !important;
+
+        .zenoguard-logo {
+            position: relative;
+            display: block;
+            width: 280px;
+            height: 86px;
+            overflow: hidden;
+            flex-shrink: 0;
         }
-        
-        /* Active tab underline */
-        .tab-active {
-            border-bottom: 2px solid theme('colors.primary');
-            color: theme('colors.primary');
+
+        .zenoguard-logo img {
+            position: absolute;
+            display: block;
+            width: 350px;
+            height: 350px;
+            max-width: none;
+            object-fit: contain;
+            left: -35px;
+            top: -137px;
         }
-        .tab-inactive {
-            border-bottom: 2px solid transparent;
-            color: theme('colors.on-surface-variant');
+
+        .logo-fallback {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: #131b2e;
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .logo-fallback span {
+            color: #00687a;
+        }
+
+        @media (max-width: 640px) {
+            .zenoguard-logo {
+                width: 220px;
+                height: 70px;
+            }
+
+            .zenoguard-logo img {
+                width: 285px;
+                height: 285px;
+                left: -29px;
+                top: -111px;
+            }
+
+            .logo-fallback {
+                font-size: 27px;
+            }
         }
     </style>
 </head>
-<body class="bg-background text-on-background font-body-md min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
-<!-- Subtle Background Glows -->
-<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-secondary opacity-5 blur-[120px] pointer-events-none"></div>
-<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-tertiary-container opacity-5 blur-[100px] pointer-events-none"></div>
-<div class="w-full max-w-[480px] glass-panel rounded-xl shadow-[0_8px_32px_rgba(19,27,46,0.05)] flex flex-col relative z-10 overflow-hidden">
-<!-- Header / Logo -->
-<div class="p-stack-md flex justify-center border-b border-surface-variant bg-surface-container-lowest">
-<img alt="ZenoGuard Logo" class="w-[220px] h-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLsnSSnlZ-DohSN1uyezKvm_pFAWAkBx7DU-0GcPtoXxBCi572WhX0OY63akvIWG18qG9AFoHzqh4vS6ykwOFwbFZwUJx1iA3J_sUmNM1-25EI4IyvyfpSfMhr079NKeEvU3l4iVLYqaChKSy6LdZFrpT9Fnv2EkSwPaUQ2u-rmLic1YsFaPG8k6p-ofl9et1fha0-tkG0OsZg9SFz5fDagExw-8UClNNt3IRh_ULEyZMIHn36phJwCLPPQ"/>
-</div>
-<!-- Tab Navigation -->
-<div class="flex w-full bg-surface-container-lowest">
-<button class="flex-1 py-4 text-center font-label-md text-label-md tab-active transition-colors duration-200" id="tab-login" onclick="switchTab('login')">
+
+<body class="relative flex min-h-screen items-center justify-center overflow-hidden bg-background p-4 text-onSurface">
+
+    <div
+        class="pointer-events-none absolute left-[-10%] top-[-10%] h-[50%] w-[50%] rounded-full bg-secondary opacity-5 blur-[120px]">
+    </div>
+
+    <div
+        class="pointer-events-none absolute bottom-[-10%] right-[-10%] h-[40%] w-[40%] rounded-full bg-tertiaryContainer opacity-5 blur-[100px]">
+    </div>
+
+    <main
+        class="relative z-10 flex w-full max-w-[480px] flex-col overflow-hidden rounded-xl glass-panel shadow-[0_8px_32px_rgba(19,27,46,0.05)]">
+
+        <div class="flex justify-center border-b border-surfaceVariant bg-surfaceContainerLowest px-4 py-3">
+            <a href="index.html" class="zenoguard-logo" aria-label="Go to ZenoGuard home">
+                <img src="./unnamed-png.jpg" alt="ZenoGuard logo"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                <span class="logo-fallback">
+                    Zeno<span>Guard</span>
+                </span>
+            </a>
+        </div>
+
+        <div class="flex w-full bg-surfaceContainerLowest">
+
+            <button id="tab-login" type="button"
+                class="flex-1 border-b-2 border-primary py-4 text-center text-sm font-semibold text-primary transition-colors">
                 Log In
             </button>
-<button class="flex-1 py-4 text-center font-label-md text-label-md tab-inactive transition-colors duration-200" id="tab-signup" onclick="switchTab('signup')">
+
+            <a href="signup.html"
+                class="flex-1 border-b-2 border-transparent py-4 text-center text-sm font-semibold text-onSurfaceVariant transition-colors hover:text-primary">
                 Create Account
+            </a>
+
+        </div>
+
+        <div class="bg-surfaceContainerLowest p-6 sm:p-8">
+
+            <button type="button"
+                class="flex w-full items-center justify-center gap-3 rounded-lg border border-outlineVariant bg-surfaceContainerLowest py-3 transition-colors hover:bg-surfaceContainer">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                        fill="#4285F4"></path>
+
+                    <path
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                        fill="#34A853"></path>
+
+                    <path
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                        fill="#FBBC05"></path>
+
+                    <path
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                        fill="#EA4335"></path>
+                </svg>
+
+                <span class="text-sm font-semibold text-onSurface">
+                    Continue with Google
+                </span>
             </button>
-</div>
-<div class="p-stack-md bg-surface-container-lowest h-full relative">
-<!-- LOG IN TAB -->
-<div class="flex flex-col gap-stack-md" id="panel-login">
-<!-- Google Button -->
-<button class="w-full flex items-center justify-center gap-3 bg-surface-container-lowest border border-outline-variant rounded-lg py-3 hover:bg-surface-container transition-colors duration-200">
-<svg class="w-5 h-5" viewbox="0 0 24 24">
-<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
-<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
-<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
-<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
-</svg>
-<span class="font-label-md text-label-md text-on-surface">Continue with Google</span>
-</button>
-<!-- Divider -->
-<div class="flex items-center gap-4">
-<div class="flex-1 h-px bg-outline-variant"></div>
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">or</span>
-<div class="flex-1 h-px bg-outline-variant"></div>
-</div>
-<!-- Form -->
-<form id="login-form" class="flex flex-col gap-4">
-<div class="flex flex-col gap-1">
-<label class="font-label-sm text-label-sm text-on-surface" for="login-email">Email Address</label>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none transition-all duration-200 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/50" id="login-email" placeholder="name@company.com" required type="email"/>
-</div>
-<div class="flex flex-col gap-1">
-<div class="flex justify-between items-center">
-<label class="font-label-sm text-label-sm text-on-surface" for="login-password">Password</label>
-<a class="font-label-sm text-label-sm text-secondary hover:text-primary transition-colors" href="#">Forgot Password?</a>
-</div>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none transition-all duration-200 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/50" id="login-password" placeholder="••••••••" required type="password"/>
-</div>
-<button class="w-full mt-2 bg-[#1a237e] text-on-primary py-3 rounded-lg font-label-md text-label-md hover:opacity-90 kinetic-btn transition-all duration-300 shadow-sm" type="submit">
-                        Log In
-                    </button>
-</form>
-</div>
-<!-- SIGN UP TAB -->
-<div class="flex flex-col gap-stack-md hidden-tab" id="panel-signup">
-<!-- Google Button -->
-<button class="w-full flex items-center justify-center gap-3 bg-surface-container-lowest border border-outline-variant rounded-lg py-3 hover:bg-surface-container transition-colors duration-200">
-<svg class="w-5 h-5" viewbox="0 0 24 24">
-<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
-<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
-<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
-<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
-</svg>
-<span class="font-label-md text-label-md text-on-surface">Sign Up with Google</span>
-</button>
-<!-- Divider -->
-<div class="flex items-center gap-4">
-<div class="flex-1 h-px bg-outline-variant"></div>
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">or</span>
-<div class="flex-1 h-px bg-outline-variant"></div>
-</div>
-<!-- Form -->
-<form id="tab-signup-form" class="flex flex-col gap-4">
-<div class="flex flex-col gap-1">
-<label class="font-label-sm text-label-sm text-on-surface" for="signup-email">Email Address</label>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none transition-all duration-200 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/50" id="signup-email" placeholder="name@company.com" required type="email"/>
-</div>
-<div class="flex flex-col gap-1">
-<label class="font-label-sm text-label-sm text-on-surface" for="signup-password">Create Password</label>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none transition-all duration-200 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/50" id="signup-password" placeholder="••••••••" required type="password"/>
-</div>
-<div class="flex flex-col gap-1">
-<label class="font-label-sm text-label-sm text-on-surface" for="signup-confirm">Confirm Password</label>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none transition-all duration-200 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/50" id="signup-confirm" placeholder="••••••••" required type="password"/>
-</div>
-<div class="flex items-start gap-2 mt-1">
-<div class="flex items-center h-5">
-<input class="w-4 h-4 rounded border-outline-variant text-[#1a237e] focus:ring-[#1a237e]" id="terms" required type="checkbox"/>
-</div>
-<label class="font-label-sm text-label-sm text-on-surface-variant leading-tight" for="terms">
-                            I agree to the <a class="text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a> and <a class="text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>.
+
+            <div class="my-6 flex items-center gap-4">
+                <div class="h-px flex-1 bg-outlineVariant"></div>
+
+                <span class="text-xs uppercase tracking-wider text-onSurfaceVariant">
+                    or
+                </span>
+
+                <div class="h-px flex-1 bg-outlineVariant"></div>
+            </div>
+
+            <form id="login-form" class="flex flex-col gap-4">
+
+                <div class="flex flex-col gap-1">
+                    <label for="login-email" class="text-sm font-semibold text-onSurface">
+                        Email Address
+                    </label>
+
+                    <input id="login-email" name="email" type="email" placeholder="name@company.com" required
+                        class="w-full rounded-lg border border-outlineVariant bg-surfaceContainerLowest px-4 py-3 text-onSurface outline-none transition-all placeholder:text-onSurfaceVariant/50 focus:border-secondary focus:ring-2 focus:ring-secondary/20">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between">
+                        <label for="login-password" class="text-sm font-semibold text-onSurface">
+                            Password
                         </label>
-</div>
-<button class="w-full mt-2 bg-[#1a237e] text-on-primary py-3 rounded-lg font-label-md text-label-md hover:opacity-90 kinetic-btn transition-all duration-300 shadow-sm" type="submit">
-                        Create Account
-                    </button>
-</form>
-</div>
-</div>
-</div>
-<script>
-        function switchTab(tabId) {
-            const loginTab = document.getElementById('tab-login');
-            const signupTab = document.getElementById('tab-signup');
-            const loginPanel = document.getElementById('panel-login');
-            const signupPanel = document.getElementById('panel-signup');
 
-            if (tabId === 'login') {
-                loginTab.classList.remove('tab-inactive');
-                loginTab.classList.add('tab-active');
-                signupTab.classList.remove('tab-active');
-                signupTab.classList.add('tab-inactive');
-                
-                loginPanel.classList.remove('hidden-tab');
-                signupPanel.classList.add('hidden-tab');
-            } else {
-                signupTab.classList.remove('tab-inactive');
-                signupTab.classList.add('tab-active');
-                loginTab.classList.remove('tab-active');
-                loginTab.classList.add('tab-inactive');
-                
-                signupPanel.classList.remove('hidden-tab');
-                loginPanel.classList.add('hidden-tab');
-            }
-        }
+                        <a href="#" class="text-xs font-semibold text-secondary transition-colors hover:text-primary">
+                            Forgot Password?
+                        </a>
+                    </div>
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const loginForm = document.getElementById("login-form");
-            if (loginForm) {
-                loginForm.addEventListener("submit", (e) => {
-                    e.preventDefault();
-                    const email = document.getElementById("login-email").value.trim();
-                    const rawUser = localStorage.getItem("zenoguard_user");
-                    let userObj = null;
-                    try { userObj = rawUser ? JSON.parse(rawUser) : null; } catch(err){}
+                    <input id="login-password" name="password" type="password" placeholder="••••••••" required
+                        class="w-full rounded-lg border border-outlineVariant bg-surfaceContainerLowest px-4 py-3 text-onSurface outline-none transition-all placeholder:text-onSurfaceVariant/50 focus:border-secondary focus:ring-2 focus:ring-secondary/20">
+                </div>
 
-                    if (!userObj || userObj.email !== email) {
-                        userObj = { email: email, name: email.split("@")[0] || "Guardian", hasOnboarded: false };
-                        localStorage.setItem("zenoguard_user", JSON.stringify(userObj));
-                    }
+                <button type="submit"
+                    class="kinetic-btn mt-2 w-full rounded-lg bg-[#1a237e] py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:opacity-90">
+                    Log In
+                </button>
 
-                    if (userObj.hasOnboarded) {
-                        window.location.href = "dashboard.html";
-                    } else {
-                        window.location.href = "gigsyncpage.html";
-                    }
-                });
-            }
+            </form>
 
-            const tabSignupForm = document.getElementById("tab-signup-form");
-            if (tabSignupForm) {
-                tabSignupForm.addEventListener("submit", (e) => {
-                    e.preventDefault();
-                    const email = document.getElementById("signup-email").value.trim();
-                    const userObj = { email: email, name: email.split("@")[0] || "Guardian", hasOnboarded: false };
-                    localStorage.setItem("zenoguard_user", JSON.stringify(userObj));
-                    window.location.href = "gigsyncpage.html";
-                });
-            }
-        });
-    </script>
-</body></html>
+            <p id="auth-error" class="mt-3 text-center text-sm text-red-600" role="alert"></p>
+
+            <p class="mt-6 text-center text-sm text-onSurfaceVariant">
+                Don't have an account?
+
+                <a href="signup.html" class="font-semibold text-secondary hover:text-primary">
+                    Create one
+                </a>
+            </p>
+
+        </div>
+    </main>
+
+    <script src="./auth.js"></script>
+
+</body>
+
+</html>
